@@ -1,0 +1,7 @@
+# CINENOTE
+Generative cinema NFT registry on Ink. Domain: https://cinenote.de
+Supply: 5,000 seats, nine traits, foil classes Premiere 25, First Screening 125, Matinee 500, Regular Seat 4,350.
+Eligibility: snapshot block 64,447,000. 5+ Ink transactions before snapshot = WL x3. 3+ Hookit transactions = WL x10 verified at mint.
+Sequence: WL free mint first, $CNOTE launches on Hookit 30 minutes later, allocation claim opens 12 hours after token launch, one fixed allocation per minted seat, holding required.
+Checker: home page reads eth_getTransactionCount at snapshot from Ink RPC.
+Contracts publish on /docs at launch. No address official before publication.
