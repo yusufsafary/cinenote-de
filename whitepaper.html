@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whitepaper · CINENOTE</title><meta name="description" content="CINENOTE curatorial premise, eligibility model, sequence, risks.">
-<meta property="og:title" content="Whitepaper · CINENOTE"><meta property="og:description" content="CINENOTE curatorial premise, eligibility model, sequence, risks."><meta property="og:type" content="website"><meta property="og:url" content="https://cinenote.de/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@cinenoteink">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%237c3aed'/%3E%3Ccircle cx='12' cy='12' r='3' fill='white'/%3E%3C/svg%3E">
+<meta property="og:title" content="Whitepaper · CINENOTE"><meta property="og:description" content="CINENOTE curatorial premise, eligibility model, sequence, risks."><meta property="og:type" content="website"><meta property="og:url" content="https://cinenote.de/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@cinenoteink"><meta property="og:image" content="https://www.cinenote.de/img/logo-cinenote.jpg?v=5"><meta name="twitter:image" content="https://www.cinenote.de/img/logo-cinenote.jpg?v=5">
+<link rel="icon" type="image/jpeg" href="/img/logo-cinenote.jpg?v=5"><link rel="apple-touch-icon" href="/img/logo-cinenote.jpg?v=5">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{--ink:#0a0618;--violet:#7c3aed;--magenta:#e879f9;--cyan:#22d3ee;--lav:#c4b5fd;--txt:#f5f2ff;--mut:#a99fd0}
@@ -136,16 +136,82 @@ h2.big{font-family:Georgia,serif;font-weight:700}
 .chip{border-radius:4px;border-style:dashed}
 
 @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
-</style></head><body><nav><a class="brand" href="/" style="color:#fff;text-decoration:none"><span class="logo"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="#fff"/><circle cx="12" cy="6.4" r="1.7" fill="#fff"/><circle cx="17" cy="15" r="1.7" fill="#fff"/><circle cx="7" cy="15" r="1.7" fill="#fff"/></svg></span>CINENOTE</a>
+
+/* V5 AUDIT: official logo, filmstrip dock, admission-ledger checker */
+html{scroll-padding-top:92px;scroll-padding-bottom:118px}body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(min-width:860px){body{padding-bottom:0}}
+::selection{background:#22d3ee;color:#160a33}
+a,button,input{scroll-margin-top:96px;scroll-margin-bottom:122px;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+nav{position:sticky;top:10px;z-index:60;margin-top:10px;border:1px solid rgba(196,181,253,.28);border-radius:20px;background:linear-gradient(120deg,rgba(24,12,56,.9),rgba(12,7,32,.86));backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 18px 46px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+.brand{gap:11px}.brand-logo{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(103,232,249,.65),0 0 24px rgba(124,58,237,.75)}
+.brand small{display:block;margin-top:3px;color:#a5f3fc;font-size:8px;letter-spacing:.3em}
+nav .links a{padding:9px 10px;border-radius:999px}nav .links a:hover{background:rgba(124,58,237,.28)}
+@media(max-width:560px){nav{margin-left:10px;margin-right:10px;padding:10px 12px}.pill{display:none}.brand{font-size:14px}.brand-logo{width:40px;height:40px;flex-basis:40px}}
+.tabbar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:12px 7px;border-radius:20px;border-color:rgba(196,181,253,.42);background:linear-gradient(180deg,rgba(35,18,78,.94),rgba(10,6,26,.96));box-shadow:0 22px 54px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12)}
+.tabbar::before,.tabbar::after{content:"";position:absolute;left:14px;right:14px;height:7px;background-image:radial-gradient(circle,rgba(245,242,255,.82) 2px,transparent 2.6px);background-size:18px 7px;background-repeat:repeat-x;opacity:.55}
+.tabbar::before{top:3px}.tabbar::after{bottom:3px}
+.tabbar a{position:relative;display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px 6px;border-radius:13px;font-size:9px;letter-spacing:.11em;line-height:1}
+.tabbar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.on{color:#160a33;background:linear-gradient(120deg,#67e8f9,#c4b5fd 52%,#f0abfc);box-shadow:0 8px 24px rgba(34,211,238,.34)}
+.tabbar a.on::after{content:"";position:absolute;bottom:3px;width:18px;height:2px;border-radius:2px;background:#160a33;opacity:.55}
+@media(min-width:860px){.tabbar{display:none}}
+.checker{scroll-margin-top:92px;scroll-margin-bottom:118px;padding:0!important;overflow:hidden;border-radius:22px;background:linear-gradient(155deg,rgba(62,28,128,.82),rgba(15,8,38,.94) 58%)}
+.checker::before{z-index:2}
+.checker-head{display:flex;align-items:center;gap:15px;padding:28px 22px 18px;border-bottom:1px dashed rgba(196,181,253,.38)}
+.checker-logo{width:64px;height:64px;flex:0 0 64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(103,232,249,.7),0 14px 34px rgba(0,0,0,.45)}
+.checker-head span{display:block;color:#fde68a;font-size:9px;font-weight:900;letter-spacing:.3em}
+.checker-head h2{margin:5px 0 4px;color:#fff;font-family:Georgia,serif;font-size:clamp(24px,6vw,34px);letter-spacing:0;line-height:1.05}
+.checker-head p{color:var(--mut);font-size:13px;line-height:1.45}
+.seat-stamp{margin-left:auto;flex:0 0 auto;border:2px solid rgba(253,230,138,.75);border-radius:50%;width:58px;height:58px;display:grid;place-items:center;color:#fde68a;font-family:Georgia,serif;font-style:italic;font-weight:800;transform:rotate(-8deg)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;padding:16px 22px 4px;list-style:none}
+.flow li{position:relative;display:flex;align-items:center;gap:8px;color:#8b80b8;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.flow li:not(:last-child)::after{content:"";height:1px;flex:1;margin:0 10px;background:linear-gradient(90deg,rgba(196,181,253,.55),rgba(196,181,253,.12))}
+.flow i{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border:1px solid rgba(196,181,253,.45);border-radius:50%;font-style:normal;background:rgba(10,6,24,.55)}
+.flow li.active{color:#fff}.flow li.active i{color:#160a33;background:linear-gradient(120deg,#67e8f9,#f0abfc);border-color:transparent;box-shadow:0 0 22px rgba(34,211,238,.45)}
+.flow li.done{color:#a5f3fc}.flow li.done i{color:#082f3a;background:#67e8f9}
+.checker-form{padding:16px 22px 0}.checker-form label{display:block;margin-bottom:8px;color:#d9d2ff;font-size:11px;font-weight:900;letter-spacing:.18em}
+.wallet-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+.wallet-row input{min-width:0;height:56px;border:1px solid rgba(196,181,253,.48);border-radius:15px;background:rgba(5,3,18,.78);color:#fff;padding:0 15px;font:14px ui-monospace,Menlo,monospace;box-shadow:inset 0 2px 12px rgba(0,0,0,.35)}
+.wallet-row input::placeholder{color:#766ca3}.wallet-row button{min-height:56px;border:0;border-radius:15px;padding:0 20px;color:#160a33;background:linear-gradient(120deg,#67e8f9,#c4b5fd);font-weight:900;cursor:pointer}
+.wallet-row button:disabled{opacity:.55;cursor:wait}.form-hint{margin-top:9px;color:#8b80b8;font-size:12px;line-height:1.5}
+.result{margin:18px 22px 0;padding:18px;border:1px dashed rgba(103,232,249,.62);border-radius:18px;background:radial-gradient(120% 160% at 0 0,rgba(34,211,238,.16),transparent 55%),rgba(8,20,38,.42)}
+.result[hidden]{display:none}.result.err{border-color:rgba(248,113,113,.65);background:rgba(80,18,36,.28)}
+.result-main{display:flex;gap:14px;align-items:flex-start}.result-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:50%;color:#082f3a;background:radial-gradient(circle at 32% 28%,#cffafe,#22d3ee 62%,#0e7490);font-size:23px;font-weight:950;box-shadow:0 0 26px rgba(34,211,238,.5)}
+.result.err .result-icon{background:radial-gradient(circle at 32% 28%,#fecdd3,#fb7185 62%,#9f1239);color:#fff}
+.result h3{font-family:Georgia,serif;font-size:23px;line-height:1.12}.result p{margin-top:5px;color:#c9c0ef;font-size:13px;line-height:1.55}
+.result-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.result-metrics div{border-top:1px solid rgba(196,181,253,.32);padding-top:10px}.result-metrics span{display:block;color:#8b80b8;font-size:9px;font-weight:900;letter-spacing:.18em}.result-metrics b{display:block;margin-top:4px;color:#fff;font-size:16px}
+.checker-actions{display:grid;gap:10px;padding:18px 22px 0}
+.checker-actions .follow,.checker-actions .share{margin:0;min-height:56px;display:flex;align-items:center;justify-content:center;border-radius:15px;padding:14px 16px;font-size:15px}
+.checker-actions .follow{border-color:rgba(103,232,249,.62);background:linear-gradient(120deg,rgba(8,145,178,.34),rgba(124,58,237,.28))}
+.checker-actions .share:disabled{opacity:.42;filter:saturate(.45)}
+.gate{padding:11px 22px 0}
+.pinned{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 22px 22px;padding:13px;border-top:1px dashed rgba(196,181,253,.35);color:#a99fd0;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pinned b{color:#fde68a}.pinned i{width:4px;height:4px;border-radius:50%;background:#e879f9}
+@media(max-width:520px){.checker-head{padding:25px 17px 16px}.checker-logo{width:54px;height:54px;flex-basis:54px}.seat-stamp{display:none}.flow,.checker-form,.checker-actions{padding-left:17px;padding-right:17px}.result{margin-left:17px;margin-right:17px}.gate{padding-left:17px;padding-right:17px}.pinned{margin-left:17px;margin-right:17px}.wallet-row{grid-template-columns:1fr}.wallet-row button{width:100%}.flow li{font-size:9px;gap:5px}.flow i{width:25px;height:25px;flex-basis:25px}.flow li:not(:last-child)::after{margin:0 5px}}
+.doc{padding-top:48px}.doc h1{font-family:Georgia,serif;line-height:1.05}.doc a{color:#a5f3fc}
+.doc table{display:block;overflow-x:auto}.doc table tbody{display:table;width:100%}
+footer.site{text-align:left;letter-spacing:normal;font-size:14px;font-weight:400}footer.site a{letter-spacing:normal}.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}.footer-brand img{width:48px;height:48px;border-radius:50%;object-fit:cover}.footer-brand b{letter-spacing:.22em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style></head><body><nav><a class="brand" href="/" style="color:#fff;text-decoration:none" aria-label="CINENOTE home"><img class="brand-logo" src="/img/logo-cinenote.jpg?v=5" width="42" height="42" alt="CINENOTE official logo"><span>CINENOTE<small>ONE NOTE PER SEAT</small></span></a>
 <div class="links"><a href="/mint">MINT</a><a href="/collection">COLLECTION</a><a href="/tokenomics">TOKENOMICS</a><a href="/docs">DOCS</a><a href="/whitepaper">WHITEPAPER</a></div>
-<div class="pill">INK · NFT FIRST</div></nav><div class="doc"><div class="k2">CINENOTE · INK</div><h1>Whitepaper</h1>
+<div class="pill">INK · OPENSEA · HOOKIT</div></nav><div class="doc"><div class="k2">CINENOTE · INK</div><h1>Whitepaper</h1>
 <h2>Premise</h2><p>Cinema is a ledger of attendance. CINENOTE converts wallet history on Ink into cinema seats, each seat a generative figure plus one inscribed film line. Provenance replaces follower metrics as distribution basis.</p>
 <h2>Eligibility model</h2><p>Snapshot block 64,447,000. Wallet nonce at snapshot counts Ink transactions sent before snapshot. Five or more earns ×3. Hookit contract transactions, three or more, earns ×10 verified at mint. Past snapshot prevents manufactured history.</p>
 <h2>Sequence</h2><p>WL free mint on Ink, collection on OpenSea, $CNOTE launch on Hookit, allocation claim after token launch. Holding a seat at claim time is required.</p>
 <h2>Risks</h2><p>Free mint carries no price floor. Token price can fall to zero. Allocation value is never promised. Smart contract risk, RPC risk, and marketplace risk remain. Read disclaimer before minting.</p></div><footer class="site">
-<div><h4>CINENOTE</h4><p>One note per seat. A generative cinema registry on Ink, curated from wallet history, settled onchain.</p></div>
+<div><div class="footer-brand"><img src="/img/logo-cinenote.jpg?v=5" width="48" height="48" alt="CINENOTE official logo"><b>CINENOTE</b></div><p>One note per seat. A generative cinema registry on Ink, curated from wallet history, settled onchain.</p></div>
 <div><h4>PROJECT</h4><a href="/mint">Mint</a><a href="/collection">Collection</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a></div>
 <div><h4>LEGAL</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
 <div><h4>NETWORK</h4><a href="https://x.com/cinenoteink" target="_blank" rel="noopener">X · @cinenoteink</a><a href="https://explorer.inkonchain.com" target="_blank" rel="noopener">Ink Explorer</a><a href="https://opensea.io" target="_blank" rel="noopener">OpenSea</a><a href="https://www.hookit.fun" target="_blank" rel="noopener">Hookit</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">Agent Skill</a></div>
 </footer>
-<div class="tabbar"><a href="/" class="on">HOME</a><a href="/mint">MINT</a><a href="/collection">SEATS</a><a href="/tokenomics">$CNOTE</a><a href="/docs">DOCS</a></div></body></html>
+<div class="tabbar" role="navigation" aria-label="Primary">
+<a href="/" data-tab="/"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></svg>HOME</a>
+<a href="/mint" data-tab="/mint"><svg viewBox="0 0 24 24"><path d="M4 8h16v3a2.5 2.5 0 0 0 0 5v3H4v-3a2.5 2.5 0 0 0 0-5z"/><path d="M14 8v11" stroke-dasharray="2 3"/></svg>MINT</a>
+<a href="/collection" data-tab="/collection"><svg viewBox="0 0 24 24"><path d="M5 19V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v10"/><path d="M3 19h18M7 15h10"/></svg>SEATS</a>
+<a href="/tokenomics" data-tab="/tokenomics"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 8.5h6M9 15.5h6M12 6v12"/></svg>$CNOTE</a>
+<a href="/docs" data-tab="/docs"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 13h6M9 17h6"/></svg>DOCS</a>
+</div>
+<script>(function(){var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';document.querySelectorAll('.tabbar a').forEach(function(a){var on=a.dataset.tab===p;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');});})();</script></body></html>
