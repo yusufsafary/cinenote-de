@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CINENOTE · Your seat. Your note. Onchain.</title><meta name="description" content="Generative cinema NFT on Ink. Check wallet eligibility, reserve WL, mint free, claim $CNOTE allocation 12 hours after Hookit launch.">
-<meta property="og:title" content="CINENOTE · Your seat. Your note. Onchain."><meta property="og:description" content="Generative cinema NFT on Ink. Check wallet eligibility, reserve WL, mint free, claim $CNOTE allocation 12 hours after Hookit launch."><meta property="og:type" content="website"><meta property="og:url" content="https://cinenote.de/">
+<title>CINENOTE · Your seat. Your note. Onchain.</title><meta name="description" content="Generative cinema NFT on Ink. Check wallet eligibility, reserve WL, mint free, claim $CNOTE allocation after Hookit launch.">
+<meta property="og:title" content="CINENOTE · Your seat. Your note. Onchain."><meta property="og:description" content="Generative cinema NFT on Ink. Check wallet eligibility, reserve WL, mint free, claim $CNOTE allocation after Hookit launch."><meta property="og:type" content="website"><meta property="og:url" content="https://cinenote.de/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@cinenoteink">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%237c3aed'/%3E%3Ccircle cx='12' cy='12' r='3' fill='white'/%3E%3C/svg%3E">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
@@ -91,6 +91,24 @@ input.wallet{flex:1;min-width:0}
 .doc p,.doc li{color:#d9d2ff;line-height:1.75;font-size:15px}
 .doc ul{padding-left:20px;margin-top:8px}
 code{background:rgba(124,58,237,.25);padding:2px 7px;border-radius:6px;font-size:13px;word-break:break-all}
+.follow{display:block;width:100%;margin-top:16px;border:1px solid rgba(165,243,252,.55);border-radius:16px;padding:17px;font-size:16px;font-weight:850;color:#fff;text-align:center;text-decoration:none;background:rgba(8,145,178,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.follow:active{transform:scale(.99)}
+.share:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.gate{margin-top:10px;color:var(--mut);font-size:13px;line-height:1.5;text-align:center}
+.gate b{color:#a5f3fc}
+
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.plat{border:1px solid rgba(167,139,250,.35);border-radius:20px;padding:22px 12px;text-align:center;background:linear-gradient(165deg,rgba(76,29,149,.38),rgba(10,6,24,.65));transition:transform .25s ease,border-color .25s ease}
+.plat:hover{transform:translateY(-3px);border-color:rgba(165,243,252,.7)}
+.plat img{width:52px;height:52px;object-fit:contain;display:block;margin:0 auto 12px}
+.plat h3{font-size:13px;letter-spacing:.16em}
+.plat p{color:var(--mut);font-size:12px;line-height:1.55;margin-top:6px}
+.plat a{color:#a5f3fc;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.06em}
+@media(max-width:520px){.plat{padding:16px 6px}.plat img{width:40px;height:40px}.plat p{display:none}}
+section.blk{scroll-margin-top:80px}
+.panel,.plat{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.28)}
+.steps{grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
 </style></head><body><nav><a class="brand" href="/" style="color:#fff;text-decoration:none"><span class="logo"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="#fff"/><circle cx="12" cy="6.4" r="1.7" fill="#fff"/><circle cx="17" cy="15" r="1.7" fill="#fff"/><circle cx="7" cy="15" r="1.7" fill="#fff"/></svg></span>CINENOTE</a>
 <div class="links"><a href="/mint">MINT</a><a href="/collection">COLLECTION</a><a href="/tokenomics">TOKENOMICS</a><a href="/docs">DOCS</a><a href="/whitepaper">WHITEPAPER</a></div>
 <div class="pill">INK · NFT FIRST</div></nav>
@@ -99,35 +117,46 @@ code{background:rgba(124,58,237,.25);padding:2px 7px;border-radius:6px;font-size
 <h1>Your seat.<br>Your <span class="grad">note.</span><br>Onchain.</h1>
 <p class="sub">A generative cinema registry on Ink. Wallet history earns a seat, each seat carries one film line, each minted seat carries a $CNOTE allocation.</p></div></section>
 <div class="wrap">
-<div class="chips"><span class="chip">5,000 SEATS</span><span class="chip">FOIL <b>PREMIERE 25</b></span><span class="chip">INK × HOOKIT</span><span class="chip">FREE MINT</span></div>
+<div class="chips"><span class="chip">5,000 SEATS</span><span class="chip">FOIL <b>PREMIERE 25</b></span><span class="chip">INK × OPENSEA × HOOKIT</span><span class="chip">FREE MINT</span></div>
 <div class="card" id="checker">
 <h2>CHECK WALLET ELIGIBILITY</h2>
 <div class="row"><input class="wallet" id="wallet" placeholder="0x… wallet address" autocomplete="off" spellcheck="false"><button id="checkBtn">Check</button></div>
 <div class="note hide" id="result"><span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 6.5" stroke="#082f3a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <div><strong id="resultTitle">WL status</strong><p id="resultBody"></p></div></div>
-<button class="share" id="shareBtn">Share on X to reserve WL</button>
+<a class="follow" id="followBtn" href="https://x.com/cinenoteink" target="_blank" rel="noopener">1 · Follow @cinenoteink on X</a>
+<button class="share" id="shareBtn" disabled>2 · Share on X to reserve WL</button>
+<p class="gate" id="gateNote">Follow official account <b>@cinenoteink</b> first. Reservation share unlocks after follow step.</p>
 <div class="steps">
-<div class="step"><b><span>1 ·</span> Like</b><p>Pinned post on X</p></div>
-<div class="step"><b><span>2 ·</span> Repost</b><p>Quote with your note</p></div>
-<div class="step"><b><span>3 ·</span> Comment</b><p>Drop wallet + film line</p></div>
+<div class="step"><b><span>1 ·</span> Follow</b><p>@cinenoteink, official account</p></div>
+<div class="step"><b><span>2 ·</span> Reserve</b><p>Share reservation on X</p></div>
+<div class="step"><b><span>3 ·</span> Like + Repost</b><p>Pinned post on @cinenoteink</p></div>
+<div class="step"><b><span>4 ·</span> Comment</b><p>Drop wallet + film line</p></div>
 </div></div></div>
 
+
+<section class="blk"><div class="k2">PLATFORMS</div>
+<h2 class="big">One screening,<br>three houses.</h2>
+<div class="platforms">
+<div class="plat"><img src="/img/logo-ink.png" width="52" height="52" alt="Ink"><h3>INK</h3><p>Chain of record. Seats mint and settle on Ink ledger.</p><a href="https://inkonchain.com" target="_blank" rel="noopener">@inkonchain</a></div>
+<div class="plat"><img src="/img/logo-opensea.svg" width="52" height="52" alt="OpenSea"><h3>OPENSEA</h3><p>Collection house. Seats list and trade on OpenSea.</p><a href="https://opensea.io" target="_blank" rel="noopener">@opensea</a></div>
+<div class="plat"><img src="/img/logo-hookit.png" width="52" height="52" alt="Hookit"><h3>HOOKIT</h3><p>Token house. $CNOTE launches and trades on Hookit.</p><a href="https://www.hookit.fun" target="_blank" rel="noopener">@hookitfun</a></div>
+</div></section>
 <section class="blk"><div class="k2">01 · CURATORIAL PREMISE</div>
 <h2 class="big">Cinema remembers<br>who sat down.</h2>
 <p class="lead">CINENOTE treats a wallet as a viewing record. Eligibility reads transaction history from Ink ledger at a fixed snapshot block, so a fresh bot wallet cannot manufacture a past. Five Ink transactions before snapshot earn three seats. Three Hookit transactions earn ten seats, verified at mint. Each seat mints free, each holder writes one cinenote, a single film line bound to a token ID and displayed in a public gallery.</p>
 <div class="grid c3">
 <div class="panel"><div class="num">5,000</div><h3>SEATS</h3><p>Generative cinema figures across nine traits. Supply fixed at contract level, no reserve mint beyond published allocation.</p></div>
 <div class="panel"><div class="num">×3 / ×10</div><h3>WL ALLOCATION</h3><p>Ink history tier mints three. Hookit history tier mints ten. Allocation follows wallet history, never follower count.</p></div>
-<div class="panel"><div class="num">12h</div><h3>CLAIM WINDOW</h3><p>$CNOTE launches on Hookit 30 minutes after NFT mint opens. Allocation claim opens 12 hours after token launch.</p></div>
+<div class="panel"><div class="num">1 seat</div><h3>ALLOCATION</h3><p>NFT mint settles on Ink, collection lists on OpenSea, $CNOTE trades on Hookit. Allocation claim follows token launch.</p></div>
 </div></section>
 
 <section class="blk"><div class="k2">02 · SEQUENCE</div>
 <h2 class="big">NFT first.<br>Token follows.</h2>
 <div class="timeline">
-<div class="tl"><span class="t">T + 0</span><p><b>WL mint opens.</b> Eligible wallets mint free on Ink, gas only. Foil class revealed at mint from trait score.</p></div>
-<div class="tl"><span class="t">T + 30 MIN</span><p><b>$CNOTE launches on Hookit.</b> Supply follows Hookit standard, 1 billion, paired with ETH, creator fee disclosed on token page.</p></div>
-<div class="tl"><span class="t">T + 12 H</span><p><b>Allocation claim opens.</b> Each minted seat claims a fixed $CNOTE allocation. Unminted seats carry no allocation.</p></div>
-<div class="tl"><span class="t">ONGOING</span><p><b>Notes gallery.</b> Holders inscribe one film line per seat. Lines rank by seat class, provenance stays onchain.</p></div>
+<div class="tl"><span class="t">ACT I</span><p><b>WL mint opens.</b> Eligible wallets mint free on Ink, gas only. Foil class revealed at mint from trait score.</p></div>
+<div class="tl"><span class="t">ACT II</span><p><b>Collection lists on OpenSea, $CNOTE launches on Hookit.</b> Supply follows Hookit standard, 1 billion, paired with ETH, creator fee disclosed on token page.</p></div>
+<div class="tl"><span class="t">ACT III</span><p><b>Allocation claim opens.</b> Each minted seat claims a fixed $CNOTE allocation. Unminted seats carry no allocation.</p></div>
+<div class="tl"><span class="t">EPILOGUE</span><p><b>Notes gallery.</b> Holders inscribe one film line per seat. Lines rank by seat class, provenance stays onchain.</p></div>
 </div></section>
 
 <section class="blk"><div class="k2">03 · FOIL CLASSES</div>
@@ -143,7 +172,7 @@ code{background:rgba(124,58,237,.25);padding:2px 7px;border-radius:6px;font-size
 <section class="blk faq"><div class="k2">04 · QUESTIONS</div>
 <h2 class="big">Before lights dim.</h2>
 <details><summary>How is eligibility proven?</summary><p>Checker reads wallet nonce at snapshot block 64,447,000 directly from Ink RPC. Nonce counts transactions sent before snapshot. Hookit tier counts transactions to Hookit contracts and verifies at mint through a signed pass.</p></details>
-<details><summary>What does a seat receive?</summary><p>One generative NFT, one cinenote slot, and one fixed $CNOTE allocation claimable 12 hours after token launch. Allocation per seat publishes before mint opens.</p></details>
+<details><summary>What does a seat receive?</summary><p>One generative NFT, one cinenote slot, and one fixed $CNOTE allocation claimable after token launch. Allocation per seat publishes before mint opens.</p></details>
 <details><summary>Is mint really free?</summary><p>WL mint price is zero. Wallet pays Ink network gas only. Secondary royalties and $CNOTE trading fees fund ongoing gallery and indexer costs, disclosed in docs.</p></details>
 <details><summary>Can allocation be farmed?</summary><p>Snapshot sits in past, so new wallets cannot backdate history. Allocation binds to minted seats, claim requires holding a seat at claim time.</p></details>
 </section>
@@ -151,7 +180,7 @@ code{background:rgba(124,58,237,.25);padding:2px 7px;border-radius:6px;font-size
 <div><h4>CINENOTE</h4><p>One note per seat. A generative cinema registry on Ink, curated from wallet history, settled onchain.</p></div>
 <div><h4>PROJECT</h4><a href="/mint">Mint</a><a href="/collection">Collection</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a></div>
 <div><h4>LEGAL</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
-<div><h4>NETWORK</h4><a href="https://explorer.inkonchain.com" target="_blank" rel="noopener">Ink Explorer</a><a href="https://www.hookit.fun" target="_blank" rel="noopener">Hookit</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">Agent Skill</a></div>
+<div><h4>NETWORK</h4><a href="https://x.com/cinenoteink" target="_blank" rel="noopener">X · @cinenoteink</a><a href="https://explorer.inkonchain.com" target="_blank" rel="noopener">Ink Explorer</a><a href="https://opensea.io" target="_blank" rel="noopener">OpenSea</a><a href="https://www.hookit.fun" target="_blank" rel="noopener">Hookit</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">Agent Skill</a></div>
 </footer>
 <div class="tabbar"><a href="/" class="on">HOME</a><a href="/mint">MINT</a><a href="/collection">SEATS</a><a href="/tokenomics">$CNOTE</a><a href="/docs">DOCS</a></div><script src="/three.min.js?v=1"></script><script>(function(){
 "use strict";
@@ -535,19 +564,26 @@ async function checkWallet(){
   const hex='0x'+SNAP.toString(16);
   const nonce=parseInt(await rpc('eth_getTransactionCount',[addr,hex]),16);
   walletAddr=addr;
-  if(nonce>=5){alloc=3;title.textContent='WL reserved · NFT ×3';body.textContent=nonce+' Ink transactions before snapshot block. $CNOTE airdrop allocation follows each minted seat, claim opens 12 hours after token launch. Hookit history tier ×10 verified at mint.';}
+  if(nonce>=5){alloc=3;title.textContent='WL reserved · NFT ×3';body.textContent=nonce+' Ink transactions before snapshot block. $CNOTE airdrop allocation follows each minted seat, claim opens after token launch. Hookit history tier ×10 verified at mint.';}
   else{alloc=0;title.textContent='Not eligible yet · '+nonce+' Ink transactions';body.textContent='Eligibility needs 5 Ink transactions before snapshot block '+SNAP.toLocaleString('en-US')+', or 3 Hookit transactions verified at mint. Public seats open after WL window, subject to supply.';}
   localStorage.setItem('cinenote-wallet',addr);
  }catch(e){note.classList.add('err');title.textContent='RPC read failed';body.textContent='Ink RPC did not answer. Retry in a moment, eligibility data stays onchain.';}
  btn.disabled=false;btn.textContent='Check';
 }
 function shareX(){
- const a=alloc===null?'':(alloc>0?' WL reserved: NFT ×'+alloc+' plus $CNOTE airdrop allocation.':'');
- const text='One note per seat. CINENOTE mints free on Ink, $CNOTE follows 30 minutes later, claim opens 12 hours after launch.'+a+' Check wallet, reserve WL: https://cinenote.de';
+ const a=alloc>0?'\n\nWL reserved: NFT ×'+alloc+' plus $CNOTE airdrop allocation.':'';
+ const text='I reserve one CINENOTE seat on Ink.\n\nOne screening. One note. One record of attention preserved onchain.'+a+'\n\n@cinenoteink @opensea @hookitfun @inkonchain\n\nhttps://cinenote.de';
  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text),'_blank','noopener');
+}
+function unlockShare(){
+ const b=document.getElementById('shareBtn'),g=document.getElementById('gateNote');
+ b.disabled=false;b.textContent='2 · Share on X to reserve WL';
+ g.innerHTML='Follow recorded on this device. Share your reservation, then like, repost, and comment on pinned post from <b>@cinenoteink</b>.';
 }
 document.getElementById('checkBtn').addEventListener('click',checkWallet);
 document.getElementById('shareBtn').addEventListener('click',shareX);
+document.getElementById('followBtn').addEventListener('click',()=>{localStorage.setItem('cinenote-followed','1');unlockShare();});
+if(localStorage.getItem('cinenote-followed')==='1')unlockShare();
 document.getElementById('wallet').addEventListener('keydown',e=>{if(e.key==='Enter')checkWallet();});
 const saved=localStorage.getItem('cinenote-wallet');if(saved)document.getElementById('wallet').value=saved;
 </script></body></html>
