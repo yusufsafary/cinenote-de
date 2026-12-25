@@ -214,7 +214,7 @@ footer.site{text-align:left;letter-spacing:normal;font-size:14px;font-weight:400
 </form>
 <div class="result" id="result" hidden aria-live="polite">
 <div class="result-main"><span class="result-icon" id="resultIcon">✓</span><div><h3 id="resultTitle">WL status</h3><p id="resultBody"></p></div></div>
-<div class="result-metrics"><div><span>ALLOCATION</span><b id="metricAlloc">—</b></div><div><span>INK TX AT SNAPSHOT</span><b id="metricNonce">—</b></div><div><span>TIER</span><b id="metricTier">—</b></div></div>
+<div class="result-metrics"><div><span>ALLOCATION</span><b id="metricAlloc">·</b></div><div><span>INK TX AT SNAPSHOT</span><b id="metricNonce">·</b></div><div><span>TIER</span><b id="metricTier">·</b></div></div>
 </div>
 <div class="checker-actions">
 <a class="follow" id="followBtn" href="https://x.com/cinenoteink" target="_blank" rel="noopener">Follow @cinenoteink on X</a>
@@ -694,7 +694,7 @@ function resetCheck(){
 async function checkWallet(ev){
  ev.preventDefault();
  const addr=$('wallet').value.trim(),btn=$('checkBtn');
- if(!/^0x[0-9a-fA-F]{40}$/.test(addr)){alloc=0;checkedWallet='';showResult('err','Invalid wallet address','Paste a full EVM address: 42 characters, starting 0x. No transaction or signature is requested.','—','—','—');setFlow();return;}
+ if(!/^0x[0-9a-fA-F]{40}$/.test(addr)){alloc=0;checkedWallet='';showResult('err','Invalid wallet address','Paste a full EVM address: 42 characters, starting 0x. No transaction or signature is requested.','·','·','·');setFlow();return;}
  btn.disabled=true;btn.textContent='Reading ledger…';
  showResult('wait','Reading Ink ledger…','Snapshot block 64,447,000. Checking Ink history and Hookit tier in parallel.','…','…','…');
  try{
@@ -702,10 +702,10 @@ async function checkWallet(ev){
   if(rpcRes.status!=='fulfilled'&&!hookit)throw rpcRes.reason;
   const nonce=rpcRes.status==='fulfilled'?rpcRes.value:null;
   checkedWallet=addr.toLowerCase();localStorage.setItem('cinenote-wallet',addr);
-  if(hookit){alloc=10;showResult('ok','WL reserved · NFT ×10','Hookit history tier confirmed from snapshot registry. Each minted seat carries a $CNOTE allocation. Signed pass verification completes at mint.','×10',nonce===null?'—':String(nonce),'Hookit');}
+  if(hookit){alloc=10;showResult('ok','WL reserved · NFT ×10','Hookit history tier confirmed from snapshot registry. Each minted seat carries a $CNOTE allocation. Signed pass verification completes at mint.','×10',nonce===null?'·':String(nonce),'Hookit');}
   else if(nonce>=5){alloc=3;showResult('ok','WL reserved · NFT ×3',nonce+' Ink transactions before snapshot. Each minted seat carries a $CNOTE allocation.','×3',String(nonce),'Ink');}
   else{alloc=0;showResult('none','No WL allocation found',nonce+' Ink transactions before snapshot and no Hookit tier record. Eligibility needs 5 Ink transactions or 3 Hookit transactions before snapshot.','×0',String(nonce),'None');}
- }catch(e){alloc=null;showResult('err','Ledger read failed','Ink RPC did not answer from either endpoint. Eligibility remains onchain; retry in a moment.','—','—','—');}
+ }catch(e){alloc=null;showResult('err','Ledger read failed','Ink RPC did not answer from either endpoint. Eligibility remains onchain; retry in a moment.','·','·','·');}
  btn.disabled=false;btn.textContent='Check seat';setFlow();
 }
 function shareX(){
