@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CINENOTE · Your seat. Your note. Onchain.</title><meta name="description" content="Generative cinema NFT on Ink. Check wallet eligibility, reserve WL, mint free, claim $CNOTE allocation 12 hours after Hookit launch.">
+<meta property="og:title" content="CINENOTE · Your seat. Your note. Onchain."><meta property="og:description" content="Generative cinema NFT on Ink. Check wallet eligibility, reserve WL, mint free, claim $CNOTE allocation 12 hours after Hookit launch."><meta property="og:type" content="website"><meta property="og:url" content="https://cinenote.de/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%237c3aed'/%3E%3Ccircle cx='12' cy='12' r='3' fill='white'/%3E%3C/svg%3E">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--ink:#0a0618;--violet:#7c3aed;--magenta:#e879f9;--cyan:#22d3ee;--lav:#c4b5fd;--txt:#f5f2ff;--mut:#a99fd0}
+  body{background:radial-gradient(120% 70% at 50% -10%,#2a1460 0%,#150a33 45%,var(--ink) 100%);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1280px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.22em;font-size:15px}
+  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet) 55%,var(--magenta));display:grid;place-items:center;box-shadow:0 0 22px rgba(124,58,237,.65)}
+  .logo svg{width:20px;height:20px}
+  .pill{border:1px solid rgba(34,211,238,.55);color:#a5f3fc;border-radius:999px;padding:7px 14px;font-size:11px;letter-spacing:.18em;font-weight:700;background:rgba(34,211,238,.07)}
+  .hero{position:relative;max-width:1280px;margin:0 auto;height:min(82vh,760px);min-height:540px}
+  #stage{position:absolute;inset:0}
+  #stage canvas{display:block}
+  .hero-fade{position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(180deg,rgba(10,6,24,.55) 0%,transparent 22%,transparent 58%,rgba(10,6,24,.88) 100%),
+    radial-gradient(90% 90% at 50% 42%,transparent 55%,rgba(5,2,16,.55) 100%)}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
+  .hero-copy{position:absolute;left:20px;right:20px;bottom:26px;pointer-events:none}
+  .kicker{font-size:10px;letter-spacing:.25em;white-space:nowrap;font-weight:800;color:#a5f3fc;margin-bottom:10px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+  h1{font-size:clamp(44px,9vw,92px);line-height:.98;font-weight:850;letter-spacing:-.015em;text-shadow:0 6px 34px rgba(0,0,0,.75)}
+  h1 .grad{background:linear-gradient(92deg,var(--lav),var(--cyan) 45%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(124,58,237,.45))}
+  .sub{margin-top:14px;font-size:16px;line-height:1.55;color:#e6e0ff;max-width:560px;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+  .wrap{max-width:1280px;margin:0 auto;padding:6px 20px 44px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 20px}
+  .chip{border:1px solid rgba(167,139,250,.4);background:rgba(76,29,149,.28);border-radius:999px;padding:9px 15px;font-size:12px;font-weight:800;letter-spacing:.14em}
+  .chip b{color:var(--cyan)}
+  .card{border:1px solid rgba(167,139,250,.35);background:linear-gradient(160deg,rgba(49,24,104,.72),rgba(18,10,44,.88));border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+  .card h2{font-size:12px;letter-spacing:.3em;color:#a5f3fc;margin-bottom:16px}
+  .row{display:flex;gap:10px}
+  .row input{flex:1;min-width:0;background:rgba(8,4,24,.75);border:1px solid rgba(167,139,250,.4);border-radius:14px;color:var(--txt);padding:15px 16px;font-size:15px;font-family:ui-monospace,Menlo,monospace}
+  .row button{border:0;border-radius:14px;padding:0 26px;font-weight:800;font-size:15px;color:#160a33;background:linear-gradient(120deg,var(--cyan),var(--lav));cursor:pointer;box-shadow:0 8px 26px rgba(34,211,238,.35)}
+  .note{display:flex;gap:14px;align-items:center;margin-top:16px;border:1.5px dashed rgba(34,211,238,.55);border-radius:18px;padding:16px;background:rgba(34,211,238,.06)}
+  .check{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#a5f3fc,var(--cyan) 60%,#0e7490);display:grid;place-items:center;box-shadow:0 0 24px rgba(34,211,238,.6)}
+  .note strong{font-size:17px}
+  .note p{color:var(--mut);font-size:14px;margin-top:3px;line-height:1.45}
+  .share{display:block;width:100%;margin-top:16px;border:0;border-radius:16px;padding:18px;font-size:17px;font-weight:850;color:#fff;background:linear-gradient(92deg,#0891b2,var(--violet) 55%,#d946ef);cursor:pointer;box-shadow:0 14px 38px rgba(217,70,239,.4)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .step{border:1px solid rgba(167,139,250,.3);background:rgba(30,16,66,.55);border-radius:16px;padding:14px}
+  .step b{display:block;font-size:14px;margin-bottom:5px}
+  .step b span{color:var(--cyan)}
+  .step p{color:var(--mut);font-size:13px;line-height:1.45}
+  footer{max-width:1280px;margin:0 auto;padding:0 20px 34px;color:#8b80b8;font-size:11px;letter-spacing:.26em;font-weight:700;text-align:center}
+  @media(min-width:900px){
+    .hero-copy{left:44px;bottom:44px}
+    .card{max-width:760px}
+  }
+
+nav .links{display:none;gap:18px;font-size:12px;letter-spacing:.14em;font-weight:700}
+nav .links a{color:var(--mut);text-decoration:none}nav .links a:hover{color:#fff}
+@media(min-width:860px){nav .links{display:flex}}
+section.blk{max-width:1280px;margin:0 auto;padding:44px 20px 8px}
+.k2{font-size:10px;letter-spacing:.28em;font-weight:800;color:#a5f3fc;margin-bottom:12px}
+h2.big{font-size:clamp(30px,6vw,54px);line-height:1.05;font-weight:850;letter-spacing:-.01em}
+.lead{color:#d9d2ff;line-height:1.7;max-width:760px;margin-top:14px;font-size:16px}
+.grid{display:grid;gap:14px;margin-top:26px}
+@media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}}
+.panel{border:1px solid rgba(167,139,250,.35);background:linear-gradient(160deg,rgba(76,29,149,.35),rgba(10,6,24,.6));border-radius:20px;padding:22px}
+.panel h3{font-size:15px;letter-spacing:.08em;margin-bottom:10px}
+.panel p{color:var(--mut);line-height:1.65;font-size:14px}
+.panel .num{font-size:34px;font-weight:850;background:linear-gradient(92deg,var(--lav),var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+th,td{padding:13px 12px;border-bottom:1px solid rgba(167,139,250,.25);text-align:left}
+th{letter-spacing:.14em;font-size:11px;color:#a5f3fc}
+td{color:#e6e0ff}
+.timeline{display:grid;gap:0;margin-top:26px}
+.tl{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid rgba(167,139,250,.22)}
+.tl .t{font-weight:850;color:var(--cyan);min-width:92px;font-size:13px;letter-spacing:.06em}
+.tl p{color:var(--mut);line-height:1.6;font-size:14px}.tl b{color:#fff}
+.faq details{border:1px solid rgba(167,139,250,.3);border-radius:16px;padding:16px 18px;margin-top:12px;background:rgba(76,29,149,.18)}
+.faq summary{cursor:pointer;font-weight:800}
+.faq p{color:var(--mut);line-height:1.65;margin-top:10px;font-size:14px}
+footer.site{max-width:1280px;margin:60px auto 0;padding:34px 20px 110px;border-top:1px solid rgba(167,139,250,.25);display:grid;gap:26px}
+@media(min-width:760px){footer.site{grid-template-columns:2fr 1fr 1fr 1fr;padding-bottom:44px}}
+footer.site h4{font-size:11px;letter-spacing:.24em;color:#a5f3fc;margin-bottom:12px}
+footer.site a{display:block;color:var(--mut);text-decoration:none;padding:5px 0;font-size:14px}
+footer.site p{color:var(--mut);line-height:1.65;font-size:14px;max-width:340px}
+.tabbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;justify-content:space-around;background:rgba(16,8,40,.88);backdrop-filter:blur(14px);border:1px solid rgba(167,139,250,.4);border-radius:999px;padding:10px 6px}
+.tabbar a{color:var(--mut);text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:999px}
+.tabbar a.on{color:#0a0618;background:linear-gradient(92deg,var(--cyan),var(--magenta))}
+@media(min-width:860px){.tabbar{display:none}}
+input.wallet{flex:1;min-width:0}
+.note.err{border-color:rgba(248,113,113,.6)}
+.note.hide{display:none}
+.doc{max-width:820px;margin:0 auto;padding:34px 20px 20px}
+.doc h1{font-size:clamp(34px,7vw,58px)}
+.doc h2{margin:34px 0 10px;font-size:20px}
+.doc p,.doc li{color:#d9d2ff;line-height:1.75;font-size:15px}
+.doc ul{padding-left:20px;margin-top:8px}
+code{background:rgba(124,58,237,.25);padding:2px 7px;border-radius:6px;font-size:13px;word-break:break-all}
+</style></head><body><nav><a class="brand" href="/" style="color:#fff;text-decoration:none"><span class="logo"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="#fff"/><circle cx="12" cy="6.4" r="1.7" fill="#fff"/><circle cx="17" cy="15" r="1.7" fill="#fff"/><circle cx="7" cy="15" r="1.7" fill="#fff"/></svg></span>CINENOTE</a>
+<div class="links"><a href="/mint">MINT</a><a href="/collection">COLLECTION</a><a href="/tokenomics">TOKENOMICS</a><a href="/docs">DOCS</a><a href="/whitepaper">WHITEPAPER</a></div>
+<div class="pill">INK · NFT FIRST</div></nav>
+<section class="hero"><div id="stage"></div><div class="hero-fade"></div><div class="grain"></div>
+<div class="hero-copy"><div class="kicker">NOW SHOWING · ONE NOTE PER SEAT · INK</div>
+<h1>Your seat.<br>Your <span class="grad">note.</span><br>Onchain.</h1>
+<p class="sub">A generative cinema registry on Ink. Wallet history earns a seat, each seat carries one film line, each minted seat carries a $CNOTE allocation.</p></div></section>
+<div class="wrap">
+<div class="chips"><span class="chip">5,000 SEATS</span><span class="chip">FOIL <b>PREMIERE 25</b></span><span class="chip">INK × HOOKIT</span><span class="chip">FREE MINT</span></div>
+<div class="card" id="checker">
+<h2>CHECK WALLET ELIGIBILITY</h2>
+<div class="row"><input class="wallet" id="wallet" placeholder="0x… wallet address" autocomplete="off" spellcheck="false"><button id="checkBtn">Check</button></div>
+<div class="note hide" id="result"><span class="check"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 6.5" stroke="#082f3a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<div><strong id="resultTitle">WL status</strong><p id="resultBody"></p></div></div>
+<button class="share" id="shareBtn">Share on X to reserve WL</button>
+<div class="steps">
+<div class="step"><b><span>1 ·</span> Like</b><p>Pinned post on X</p></div>
+<div class="step"><b><span>2 ·</span> Repost</b><p>Quote with your note</p></div>
+<div class="step"><b><span>3 ·</span> Comment</b><p>Drop wallet + film line</p></div>
+</div></div></div>
+
+<section class="blk"><div class="k2">01 · CURATORIAL PREMISE</div>
+<h2 class="big">Cinema remembers<br>who sat down.</h2>
+<p class="lead">CINENOTE treats a wallet as a viewing record. Eligibility reads transaction history from Ink ledger at a fixed snapshot block, so a fresh bot wallet cannot manufacture a past. Five Ink transactions before snapshot earn three seats. Three Hookit transactions earn ten seats, verified at mint. Each seat mints free, each holder writes one cinenote, a single film line bound to a token ID and displayed in a public gallery.</p>
+<div class="grid c3">
+<div class="panel"><div class="num">5,000</div><h3>SEATS</h3><p>Generative cinema figures across nine traits. Supply fixed at contract level, no reserve mint beyond published allocation.</p></div>
+<div class="panel"><div class="num">×3 / ×10</div><h3>WL ALLOCATION</h3><p>Ink history tier mints three. Hookit history tier mints ten. Allocation follows wallet history, never follower count.</p></div>
+<div class="panel"><div class="num">12h</div><h3>CLAIM WINDOW</h3><p>$CNOTE launches on Hookit 30 minutes after NFT mint opens. Allocation claim opens 12 hours after token launch.</p></div>
+</div></section>
+
+<section class="blk"><div class="k2">02 · SEQUENCE</div>
+<h2 class="big">NFT first.<br>Token follows.</h2>
+<div class="timeline">
+<div class="tl"><span class="t">T + 0</span><p><b>WL mint opens.</b> Eligible wallets mint free on Ink, gas only. Foil class revealed at mint from trait score.</p></div>
+<div class="tl"><span class="t">T + 30 MIN</span><p><b>$CNOTE launches on Hookit.</b> Supply follows Hookit standard, 1 billion, paired with ETH, creator fee disclosed on token page.</p></div>
+<div class="tl"><span class="t">T + 12 H</span><p><b>Allocation claim opens.</b> Each minted seat claims a fixed $CNOTE allocation. Unminted seats carry no allocation.</p></div>
+<div class="tl"><span class="t">ONGOING</span><p><b>Notes gallery.</b> Holders inscribe one film line per seat. Lines rank by seat class, provenance stays onchain.</p></div>
+</div></section>
+
+<section class="blk"><div class="k2">03 · FOIL CLASSES</div>
+<h2 class="big">Rarity, printed<br>as foil.</h2>
+<table><tr><th>CLASS</th><th>SEATS</th><th>BASIS</th></tr>
+<tr><td>Premiere</td><td>25</td><td>Highest trait score band</td></tr>
+<tr><td>First Screening</td><td>125</td><td>Second score band</td></tr>
+<tr><td>Matinee</td><td>500</td><td>Third score band</td></tr>
+<tr><td>Regular Seat</td><td>4,350</td><td>Remaining supply</td></tr></table>
+<p class="lead">Nine traits compose each figure: Character, Mood, Hat, Glasses, Snack, Ticket, Seat, Screening, Genre. Trait score maps to foil class at mint. Genre stays generic, no studio property, no poster art, no actor likeness.</p>
+</section>
+
+<section class="blk faq"><div class="k2">04 · QUESTIONS</div>
+<h2 class="big">Before lights dim.</h2>
+<details><summary>How is eligibility proven?</summary><p>Checker reads wallet nonce at snapshot block 64,447,000 directly from Ink RPC. Nonce counts transactions sent before snapshot. Hookit tier counts transactions to Hookit contracts and verifies at mint through a signed pass.</p></details>
+<details><summary>What does a seat receive?</summary><p>One generative NFT, one cinenote slot, and one fixed $CNOTE allocation claimable 12 hours after token launch. Allocation per seat publishes before mint opens.</p></details>
+<details><summary>Is mint really free?</summary><p>WL mint price is zero. Wallet pays Ink network gas only. Secondary royalties and $CNOTE trading fees fund ongoing gallery and indexer costs, disclosed in docs.</p></details>
+<details><summary>Can allocation be farmed?</summary><p>Snapshot sits in past, so new wallets cannot backdate history. Allocation binds to minted seats, claim requires holding a seat at claim time.</p></details>
+</section>
+<footer class="site">
+<div><h4>CINENOTE</h4><p>One note per seat. A generative cinema registry on Ink, curated from wallet history, settled onchain.</p></div>
+<div><h4>PROJECT</h4><a href="/mint">Mint</a><a href="/collection">Collection</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a></div>
+<div><h4>LEGAL</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+<div><h4>NETWORK</h4><a href="https://explorer.inkonchain.com" target="_blank" rel="noopener">Ink Explorer</a><a href="https://www.hookit.fun" target="_blank" rel="noopener">Hookit</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">Agent Skill</a></div>
+</footer>
+<div class="tabbar"><a href="/" class="on">HOME</a><a href="/mint">MINT</a><a href="/collection">SEATS</a><a href="/tokenomics">$CNOTE</a><a href="/docs">DOCS</a></div><script src="/three.min.js?v=1"></script><script>(function(){
+"use strict";
+var stage=document.getElementById('stage');
+var W=stage.clientWidth,H=stage.clientHeight;
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setSize(W,H);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.06;
+stage.appendChild(renderer.domElement);
+
+var scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x12082e,0.020);
+var camera=new THREE.PerspectiveCamera(44,W/H,0.1,80);
+/* environment reflections for foil, metal, floor */
+(function(){
+  var es=new THREE.Scene();
+  es.background=new THREE.Color(0x140830);
+  function panel(c,x,y,z,w,h){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c}));
+    m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m);}
+  panel(0xe9e2ff,0,4,-9,16,8);panel(0x22d3ee,-9,3,2,7,10);
+  panel(0xe879f9,9,3,2,7,10);panel(0x7c3aed,0,-6,4,14,7);
+  var pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(es,.04).texture;
+})();
+
+/* ---------- canvas textures ---------- */
+function ctex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+  var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t;}
+
+var screenTex=ctex(1280,620,function(g,w,h){
+  var gr=g.createRadialGradient(w/2,h*0.42,80,w/2,h/2,w*0.72);
+  gr.addColorStop(0,'#fdfaff');gr.addColorStop(.55,'#e9e2ff');gr.addColorStop(1,'#b7a6f2');
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.strokeStyle='rgba(124,58,237,.35)';g.lineWidth=3;g.strokeRect(34,34,w-68,h-68);
+  g.textAlign='center';g.fillStyle='#6d4fc2';
+  g.font='700 34px Helvetica,Arial';g.fillText('C I N E N O T E   P R E S E N T S',w/2,150);
+  g.fillStyle='#2c1660';g.font='900 118px Helvetica,Arial';
+  g.fillText('ONE NOTE',w/2,282);g.fillText('PER SEAT',w/2,412);
+  g.fillStyle='#7c3aed';g.font='800 36px Helvetica,Arial';
+  g.fillText('5,000 SEATS · INK',w/2,505);
+  g.fillStyle='rgba(60,30,130,.10)';
+  for(var y=0;y<h;y+=5)g.fillRect(0,y,w,2);
+  var v=g.createRadialGradient(w/2,h/2,h*0.35,w/2,h/2,w*0.62);
+  v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(40,16,100,.38)');
+  g.fillStyle=v;g.fillRect(0,0,w,h);
+});
+
+function ticketTex(main,sub){
+  return ctex(640,320,function(g,w,h){
+    var gr=g.createLinearGradient(0,0,w,h);
+    gr.addColorStop(0,'#22d3ee');gr.addColorStop(.35,'#8b5cf6');gr.addColorStop(.65,'#e879f9');gr.addColorStop(1,'#6366f1');
+    g.fillStyle=gr;g.fillRect(0,0,w,h);
+    for(var i=0;i<26;i++){g.fillStyle='rgba(255,255,255,'+(0.05+Math.random()*0.10)+')';
+      g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,60+Math.random()*130,10+Math.random()*22,-0.6,0,7);g.fill();}
+    g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=5;g.strokeRect(16,16,w-32,h-32);
+    g.setLineDash([4,10]);g.strokeStyle='rgba(30,10,80,.55)';g.lineWidth=4;
+    g.beginPath();g.moveTo(w-150,20);g.lineTo(w-150,h-20);g.stroke();g.setLineDash([]);
+    g.textAlign='left';g.fillStyle='#1d0b4a';
+    g.font='900 74px Helvetica,Arial';g.fillText(main,44,138);
+    g.font='800 44px Helvetica,Arial';g.fillStyle='#3b1478';g.fillText(sub,46,212);
+    g.font='700 30px Helvetica,Arial';g.fillStyle='rgba(29,11,74,.75)';
+    g.fillText('CINENOTE.DE',46,272);
+    g.save();g.translate(w-72,h/2);g.rotate(-Math.PI/2);g.textAlign='center';
+    g.font='900 40px Helvetica,Arial';g.fillStyle='#1d0b4a';g.fillText('WL',0,14);g.restore();
+  });
+}
+var stripesTex=ctex(512,512,function(g,w,h){
+  for(var i=0;i<12;i++){g.fillStyle=i%2?'#f5f0ff':'#7c3aed';g.fillRect(i*w/12,0,w/12,h);}
+  var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,255,.25)');gr.addColorStop(1,'rgba(20,5,60,.35)');
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+});
+stripesTex.wrapS=THREE.RepeatWrapping;
+
+var noiseTex=ctex(256,256,function(g,w,h){
+  g.fillStyle='#808080';g.fillRect(0,0,w,h);
+  for(var i=0;i<9000;i++){var v=90+Math.random()*90|0;g.fillStyle='rgb('+v+','+v+','+v+')';
+    g.fillRect(Math.random()*w,Math.random()*h,2,2);}
+});
+noiseTex.wrapS=noiseTex.wrapT=THREE.RepeatWrapping;noiseTex.repeat.set(3,3);
+
+var glowTex=ctex(128,128,function(g,w,h){
+  var gr=g.createRadialGradient(64,64,2,64,64,62);
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+});
+
+/* ---------- materials ---------- */
+function std(o){return new THREE.MeshStandardMaterial(o);}
+var velvet=std({color:0x3a1478,roughness:.96,metalness:0,bumpMap:noiseTex,bumpScale:.012});
+var velvetDark=std({color:0x200845,roughness:.97,metalness:0,bumpMap:noiseTex,bumpScale:.012});
+var curtainMat=std({color:0x1e0847,roughness:.94,metalness:0,bumpMap:noiseTex,bumpScale:.02,side:THREE.DoubleSide});
+var goldTrim=std({color:0xc4b5fd,roughness:.32,metalness:.85});
+var darkMetal=std({color:0x1b1038,roughness:.45,metalness:.7});
+
+/* ---------- lights ---------- */
+scene.add(new THREE.AmbientLight(0x4c3a8f,.30));
+var screenLight=new THREE.PointLight(0xd9ccff,1.05,42,1.6);screenLight.position.set(0,4.0,-2.6);scene.add(screenLight);
+var rim=new THREE.DirectionalLight(0x67e8f9,.85);rim.position.set(0,5,-8);scene.add(rim);
+var key=new THREE.SpotLight(0xfff1ff,.92,40,.62,.55,1.2);
+key.position.set(4.5,9.5,9);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);key.shadow.bias=-0.0004;scene.add(key);
+var magenta=new THREE.PointLight(0xe879f9,.9,30,1.8);magenta.position.set(-8,5.5,4);scene.add(magenta);
+var cyan=new THREE.PointLight(0x22d3ee,.8,30,1.8);cyan.position.set(8,4.5,3);scene.add(cyan);
+var fill=new THREE.PointLight(0xe9e2ff,.5,22,1.8);fill.position.set(0,3.2,10.5);scene.add(fill);
+
+/* ---------- floor ---------- */
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(46,34),
+  std({color:0x10062a,roughness:.24,metalness:.62}));
+floor.rotation.x=-Math.PI/2;floor.position.z=-1;floor.receiveShadow=true;scene.add(floor);
+/* aisle light strips */
+[-3.35,3.35].forEach(function(x){
+  for(var i=0;i<7;i++){
+    var s=new THREE.Mesh(new THREE.SphereGeometry(.055,10,10),
+      new THREE.MeshBasicMaterial({color:0x67e8f9}));
+    s.position.set(x,.06,4.6-i*1.55);scene.add(s);
+    var spr=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x22d3ee,transparent:true,opacity:.5,depthWrite:false}));
+    spr.scale.set(.65,.65,1);spr.position.copy(s.position);scene.add(spr);
+  }
+});
+
+/* ---------- screen + frame + curtains ---------- */
+var screenG=new THREE.Group();scene.add(screenG);
+var frame=new THREE.Mesh(new THREE.BoxGeometry(13.7,6.9,.35),darkMetal);
+frame.position.set(0,4.35,-6.25);screenG.add(frame);
+var screen=new THREE.Mesh(new THREE.PlaneGeometry(13,6.25),
+  new THREE.MeshBasicMaterial({map:screenTex}));
+screen.position.set(0,4.35,-6.05);screenG.add(screen);
+var screenGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xa78bfa,transparent:true,opacity:.20,depthWrite:false}));
+screenGlow.scale.set(21,11,1);screenGlow.position.set(0,4.4,-5.4);screenG.add(screenGlow);
+
+function curtain(w,h,folds,depth){
+  var geo=new THREE.PlaneGeometry(w,h,72,1),pos=geo.attributes.position;
+  for(var i=0;i<pos.count;i++){
+    var x=pos.getX(i);
+    pos.setZ(i,Math.sin((x/w+.5)*Math.PI*2*folds)*depth);
+  }
+  geo.computeVertexNormals();
+  var m=new THREE.Mesh(geo,curtainMat);m.castShadow=true;return m;
+}
+[-7.55,7.55].forEach(function(x){
+  var c=curtain(2.6,9.4,5,.30);c.position.set(x,4.1,-5.55);scene.add(c);
+  var tie=new THREE.Mesh(new THREE.TorusGeometry(.34,.07,10,24),goldTrim);
+  tie.position.set(x,2.5,-5.15);tie.rotation.x=.4;scene.add(tie);
+});
+var valance=curtain(17.6,1.7,16,.26);valance.position.set(0,8.15,-5.5);scene.add(valance);
+
+/* marquee bulbs */
+var bulbCols=[0x67e8f9,0xf0abfc,0xffffff,0xa78bfa];
+var bulbs=[];
+function bulb(x,y,z,i){
+  var col=bulbCols[i%4];
+  var b=new THREE.Mesh(new THREE.SphereGeometry(.105,14,14),new THREE.MeshBasicMaterial({color:col}));
+  b.position.set(x,y,z);scene.add(b);
+  var spr=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:.65,depthWrite:false}));
+  spr.scale.set(.95,.95,1);spr.position.set(x,y,z);scene.add(spr);
+  bulbs.push({spr:spr,ph:i*.7});
+}
+for(var i=0;i<25;i++)bulb(-7.2+i*.6,7.55,-5.35,i);
+for(var j=0;j<9;j++){bulb(-7.2,7.0-j*.62,-5.35,j+2);bulb(7.2,7.0-j*.62,-5.35,j);}
+
+/* ---------- seats ---------- */
+function cushion(w,h,d,mat){
+  var r=Math.min(w,h)*.30,s=new THREE.Shape(),x=-w/2,y=-h/2;
+  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+  s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);
+  s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+  var geo=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:.13,bevelSize:.11,bevelSegments:4,curveSegments:10});
+  geo.center();
+  var m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;return m;
+}
+function seat(mat){
+  var g=new THREE.Group();
+  var back=cushion(1.72,2.05,.34,mat);back.position.set(0,1.62,-.42);back.rotation.x=-.10;g.add(back);
+  var head=cushion(1.30,.62,.30,mat);head.position.set(0,2.28,-.40);head.rotation.x=-.10;g.add(head);
+  [-.45,0,.45].forEach(function(gx){
+    var groove=new THREE.Mesh(new THREE.BoxGeometry(.045,1.55,.05),velvetDark);
+    groove.position.set(gx,1.55,-.115);groove.rotation.x=-.10;g.add(groove);
+  });
+  var pad=cushion(1.66,.42,1.28,mat);pad.rotation.x=Math.PI/2-.06;pad.position.set(0,.78,.08);g.add(pad);
+  [-.98,.98].forEach(function(x){
+    var arm=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,1.15,14),mat);
+    arm.rotation.x=Math.PI/2;arm.position.set(x,1.12,.05);arm.castShadow=true;g.add(arm);
+    var post=new THREE.Mesh(new THREE.BoxGeometry(.16,.72,.16),darkMetal);
+    post.position.set(x,.72,.42);g.add(post);
+    var cup=new THREE.Mesh(new THREE.CylinderGeometry(.17,.14,.09,18),darkMetal);
+    cup.position.set(x,1.27,.52);g.add(cup);
+  });
+  var base=new THREE.Mesh(new THREE.BoxGeometry(1.25,.62,.9),darkMetal);
+  base.position.set(0,.31,-.05);base.castShadow=true;g.add(base);
+  return g;
+}
+var heroSeat=seat(velvet);heroSeat.position.set(0,0,1.55);scene.add(heroSeat);
+[[-2.25,1.55],[2.25,1.55],[-4.5,1.55],[4.5,1.55],
+ [-3.35,-.55],[3.35,-.55],[-5.6,-.55],[5.6,-.55],[-1.15,-.55],[1.15,-.55],
+ [-3.1,3.95],[3.1,3.95],[-5.5,3.95],[5.5,3.95]
+].forEach(function(p,i){
+  var s=seat(i%3?velvetDark:velvet);s.position.set(p[0],0,p[1]);scene.add(s);
+});
+
+/* ---------- character ---------- */
+var hero=new THREE.Group();hero.position.set(0,.98,1.9);hero.scale.setScalar(1.20);scene.add(hero);
+var skin=std({color:0xf6ecff,roughness:.48,metalness:0,emissive:0x2a1545,emissiveIntensity:.32});
+var body=new THREE.Mesh(new THREE.SphereGeometry(.80,48,40),skin);
+body.scale.set(1,.94,.92);body.position.y=.78;body.castShadow=true;hero.add(body);
+var belly=new THREE.Mesh(new THREE.SphereGeometry(.55,36,28),std({color:0xe9defc,roughness:.6}));
+belly.scale.set(1,.9,.55);belly.position.set(0,.62,.52);hero.add(belly);
+/* feet */
+[-.34,.34].forEach(function(x){
+  var f=new THREE.Mesh(new THREE.SphereGeometry(.21,24,18),std({color:0x8b5cf6,roughness:.55}));
+  f.scale.set(1,.62,1.5);f.position.set(x,.06,.62);f.castShadow=true;hero.add(f);
+});
+/* eyes */
+[-.30,.30].forEach(function(x){
+  var e=new THREE.Mesh(new THREE.SphereGeometry(.125,28,22),
+    std({color:0x14082e,roughness:.12,metalness:.1}));
+  e.position.set(x,1.02,.68);hero.add(e);
+  var hl=new THREE.Mesh(new THREE.SphereGeometry(.042,14,12),new THREE.MeshBasicMaterial({color:0xffffff}));
+  hl.position.set(x+.045,1.09,.785);hero.add(hl);
+  var hl2=new THREE.Mesh(new THREE.SphereGeometry(.02,10,8),new THREE.MeshBasicMaterial({color:0xa5f3fc}));
+  hl2.position.set(x-.04,.96,.79);hero.add(hl2);
+});
+/* blush + mouth */
+[-.52,.52].forEach(function(x){
+  var b=new THREE.Mesh(new THREE.SphereGeometry(.13,20,14),
+    std({color:0xf9a8d4,roughness:.8,transparent:true,opacity:.85}));
+  b.scale.set(1,.62,.35);b.position.set(x,.80,.64);hero.add(b);
+});
+var mouth=new THREE.Mesh(new THREE.TorusGeometry(.13,.028,10,24,Math.PI),
+  std({color:0x3b1478,roughness:.5}));
+mouth.position.set(0,.82,.72);mouth.rotation.z=Math.PI;mouth.rotation.x=-.15;hero.add(mouth);
+/* headphones */
+var band=new THREE.Mesh(new THREE.TorusGeometry(.82,.085,16,48,Math.PI),
+  std({color:0x6d28d9,roughness:.28,metalness:.55}));
+band.position.y=.92;band.castShadow=true;hero.add(band);
+[-.82,.82].forEach(function(x,i){
+  var cup=new THREE.Mesh(new THREE.CylinderGeometry(.30,.30,.24,28),
+    std({color:i?0xd946ef:0x0891b2,roughness:.3,metalness:.35}));
+  cup.rotation.z=Math.PI/2;cup.position.set(x,.92,0);cup.castShadow=true;hero.add(cup);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(.21,.035,10,32),
+    new THREE.MeshBasicMaterial({color:i?0xf0abfc:0x67e8f9}));
+  ring.rotation.y=Math.PI/2;ring.position.set(x+(i?.13:-.13),.92,0);hero.add(ring);
+});
+/* arms */
+function arm(side,rz,rx){
+  var g=new THREE.Group();
+  var a=new THREE.Mesh(new THREE.CylinderGeometry(.135,.155,.62,16),skin);
+  var cap=new THREE.Mesh(new THREE.SphereGeometry(.135,16,12),skin);cap.position.y=.01;g.add(cap);
+  a.position.y=-.3;a.castShadow=true;g.add(a);
+  var hand=new THREE.Mesh(new THREE.SphereGeometry(.165,22,16),skin);
+  hand.position.y=-.64;g.add(hand);
+  g.position.set(side*.72,.95,.30);g.rotation.z=rz;g.rotation.x=rx;hero.add(g);
+  return g;
+}
+arm(-1,-.85,-.75);           /* left arm forward holding popcorn */
+arm(1,2.45,-.35);            /* right arm raised holding ticket */
+
+/* popcorn bucket */
+var bucket=new THREE.Group();bucket.position.set(-.98,.36,.92);bucket.scale.setScalar(1.28);bucket.rotation.x=.12;hero.add(bucket);
+var cupMesh=new THREE.Mesh(new THREE.CylinderGeometry(.34,.25,.62,28,1,true),
+  std({map:stripesTex,roughness:.55,side:THREE.DoubleSide}));
+cupMesh.castShadow=true;bucket.add(cupMesh);
+var cupBottom=new THREE.Mesh(new THREE.CircleGeometry(.25,28),std({color:0x4c1d95,roughness:.7}));
+cupBottom.rotation.x=Math.PI/2;cupBottom.position.y=-.31;bucket.add(cupBottom);
+var popMat=std({color:0xfff3d6,roughness:.85});
+var popMat2=std({color:0xffe3a3,roughness:.85});
+for(var p=0;p<20;p++){
+  var a=Math.random()*Math.PI*2,rr=Math.random()*.24;
+  var pop=new THREE.Mesh(new THREE.SphereGeometry(.085+Math.random()*.05,14,12),p%3?popMat:popMat2);
+  pop.scale.y=.8;
+  pop.position.set(Math.cos(a)*rr,.33+Math.random()*.13,Math.sin(a)*rr);
+  pop.castShadow=true;bucket.add(pop);
+}
+
+/* tickets */
+function ticket(main,sub,w){
+  var geo=new THREE.PlaneGeometry(w,w/2,24,1),pos=geo.attributes.position;
+  for(var i=0;i<pos.count;i++){var x=pos.getX(i);pos.setZ(i,Math.cos(x/w*Math.PI)*.09);}
+  geo.computeVertexNormals();
+  var m=new THREE.Mesh(geo,std({map:ticketTex(main,sub),roughness:.22,metalness:.30,
+    side:THREE.DoubleSide,emissive:0x3d2470,emissiveIntensity:.85}));
+  m.castShadow=true;return m;
+}
+var heldTicket=ticket('ADMIT ONE','WL ×3',1.85);
+heldTicket.position.set(1.58,2.12,.55);heldTicket.rotation.set(-.12,-.28,.30);hero.add(heldTicket);
+var dropTicket=ticket('$CNOTE','DROP',1.6);
+dropTicket.position.set(-2.55,3.05,2.3);dropTicket.rotation.set(.1,.42,-.34);scene.add(dropTicket);
+var wlTicket=ticket('WL','×3 SEATS',1.05);
+wlTicket.position.set(2.7,2.45,2.5);wlTicket.rotation.set(-.08,-.45,.22);scene.add(wlTicket);
+
+/* floating notes + sparkles */
+var noteTex=ctex(128,128,function(g){
+  g.clearRect(0,0,128,128);g.fillStyle='#ffffff';g.font='900 92px Helvetica,Arial';
+  g.textAlign='center';g.fillText('♪',64,96);
+});
+var notes=[];
+[[-3.4,4.3,.5,0x67e8f9],[3.6,4.6,.2,0xf0abfc],[-4.6,3.1,-1.4,0xa78bfa],[4.7,3.3,-1.2,0x67e8f9],[0,5.6,-2.6,0xffffff]
+].forEach(function(n){
+  var s=new THREE.Sprite(new THREE.SpriteMaterial({map:noteTex,color:n[3],transparent:true,opacity:.9,depthWrite:false}));
+  s.scale.set(.62,.62,1);s.position.set(n[0],n[1],n[2]);scene.add(s);notes.push(s);
+});
+var sparkGeo=new THREE.BufferGeometry(),sp=[];
+for(var s2=0;s2<420;s2++)sp.push((Math.random()-.5)*19,Math.random()*8.4,-5+Math.random()*10);
+sparkGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+var sparks=new THREE.Points(sparkGeo,new THREE.PointsMaterial({map:glowTex,color:0xc4b5fd,size:.09,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));
+scene.add(sparks);
+
+/* projector beam + dust */
+function beam(r1,r2,op){
+  var geo=new THREE.CylinderGeometry(r1,r2,15.5,32,1,true);
+  var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x9be9ff,transparent:true,opacity:op,
+    blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
+  m.position.set(0,5.6,1.6);m.rotation.x=Math.PI/2-.145;scene.add(m);return m;
+}
+beam(.16,3.5,.018);beam(.10,2.1,.015);
+var dustGeo=new THREE.BufferGeometry(),dp=[];
+for(var d=0;d<320;d++){
+  var t=Math.random(),rad=(.2+t*3.1)*Math.sqrt(Math.random()),ang=Math.random()*Math.PI*2;
+  dp.push(Math.cos(ang)*rad,6.6-t*2.6+Math.sin(ang)*rad*.55,9.2-t*14.6);
+}
+dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));
+var dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({map:glowTex,color:0xd9f6ff,size:.055,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));
+scene.add(dust);
+
+/* ---------- camera framing + animation ---------- */
+function layout(){
+  W=stage.clientWidth;H=stage.clientHeight;
+  renderer.setSize(W,H);
+  var aspect=W/H;camera.aspect=aspect;
+  if(aspect<0.85){camera.fov=57;camera.position.set(0,3.05,14.6);}
+  else if(aspect<1.35){camera.fov=50;camera.position.set(0,2.9,13.2);}
+  else{camera.fov=43;camera.position.set(0,2.75,12.4);}
+  scene.position.x=aspect>1.35?1.85:0;
+  camera.lookAt(0,2.55,-1);
+  camera.updateProjectionMatrix();
+}
+layout();window.addEventListener('resize',layout);
+
+var still=/[?&]still=1/.test(location.search);
+var baseCam=camera.position.clone();
+function render(t){
+  hero.position.y=.98+Math.sin(t*1.7)*.045;
+  hero.rotation.y=Math.sin(t*.6)*.07;
+  heldTicket.rotation.z=.30+Math.sin(t*1.7+1)*.05;
+  dropTicket.position.y=3.05+Math.sin(t*1.25)*.14;
+  dropTicket.rotation.y=.42+Math.sin(t*.8)*.16;
+  wlTicket.position.y=2.45+Math.cos(t*1.45)*.12;
+  wlTicket.rotation.y=-.45+Math.cos(t*.7)*.15;
+  notes.forEach(function(n,i){n.position.y+=Math.sin(t*1.3+i*1.7)*.0016;});
+  bulbs.forEach(function(b){b.spr.material.opacity=.42+.34*(0.5+0.5*Math.sin(t*3.2+b.ph));});
+  dust.rotation.y=Math.sin(t*.12)*.02;
+  sparks.rotation.y=t*.008;
+  camera.position.x=baseCam.x+Math.sin(t*.35)*.22;
+  camera.position.y=baseCam.y+Math.sin(t*.5)*.10;
+  camera.lookAt(0,2.55,-1);
+  renderer.render(scene,camera);
+}
+if(still){var n=0;(function rep(){render(1.35);if(++n<90)requestAnimationFrame(rep);})();}
+else{
+  var start=performance.now();
+  (function loop(now){render((now-start)/1000);requestAnimationFrame(loop);})(start);
+}
+})();
+</script>
+<script>
+const SNAP=64447000, RPC='https://rpc-gel.inkonchain.com';
+let alloc=null, walletAddr='';
+async function rpc(method,params){const r=await fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result;}
+async function checkWallet(){
+ const inp=document.getElementById('wallet');const addr=inp.value.trim();const note=document.getElementById('result');
+ const title=document.getElementById('resultTitle'),body=document.getElementById('resultBody'),btn=document.getElementById('checkBtn');
+ note.classList.remove('hide','err');
+ if(!/^0x[0-9a-fA-F]{40}$/.test(addr)){note.classList.add('err');title.textContent='Invalid wallet address';body.textContent='Paste a full EVM address, 42 characters, starting 0x.';return;}
+ btn.disabled=true;btn.textContent='Checking…';title.textContent='Reading Ink ledger…';body.textContent='Snapshot block '+SNAP.toLocaleString('en-US')+', nonce read directly from Ink RPC.';
+ try{
+  const hex='0x'+SNAP.toString(16);
+  const nonce=parseInt(await rpc('eth_getTransactionCount',[addr,hex]),16);
+  walletAddr=addr;
+  if(nonce>=5){alloc=3;title.textContent='WL reserved · NFT ×3';body.textContent=nonce+' Ink transactions before snapshot block. $CNOTE airdrop allocation follows each minted seat, claim opens 12 hours after token launch. Hookit history tier ×10 verified at mint.';}
+  else{alloc=0;title.textContent='Not eligible yet · '+nonce+' Ink transactions';body.textContent='Eligibility needs 5 Ink transactions before snapshot block '+SNAP.toLocaleString('en-US')+', or 3 Hookit transactions verified at mint. Public seats open after WL window, subject to supply.';}
+  localStorage.setItem('cinenote-wallet',addr);
+ }catch(e){note.classList.add('err');title.textContent='RPC read failed';body.textContent='Ink RPC did not answer. Retry in a moment, eligibility data stays onchain.';}
+ btn.disabled=false;btn.textContent='Check';
+}
+function shareX(){
+ const a=alloc===null?'':(alloc>0?' WL reserved: NFT ×'+alloc+' plus $CNOTE airdrop allocation.':'');
+ const text='One note per seat. CINENOTE mints free on Ink, $CNOTE follows 30 minutes later, claim opens 12 hours after launch.'+a+' Check wallet, reserve WL: https://cinenote.de';
+ window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text),'_blank','noopener');
+}
+document.getElementById('checkBtn').addEventListener('click',checkWallet);
+document.getElementById('shareBtn').addEventListener('click',shareX);
+document.getElementById('wallet').addEventListener('keydown',e=>{if(e.key==='Enter')checkWallet();});
+const saved=localStorage.getItem('cinenote-wallet');if(saved)document.getElementById('wallet').value=saved;
+</script></body></html>
