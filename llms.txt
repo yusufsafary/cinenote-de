@@ -1,8 +1,8 @@
 # CINENOTE
 Generative cinema NFT registry on Ink. Domain: https://cinenote.de
-Supply: 5,000 seats, nine traits, foil classes Premiere 25, First Screening 125, Matinee 500, Regular Seat 4,350.
+Seats: contract symbol CINE, nine traits, foil classes Premiere, First Screening, Matinee, Regular Seat. Final supply publishes before mint opens, sized to $CINE holder demand.
 Eligibility: snapshot block 64,447,000. 5+ Ink transactions before snapshot = WL x3. 3+ Hookit transactions = WL x10 verified at mint.
-Sequence: WL free mint first on Ink, collection lists on OpenSea, $CINE launches on Hookit, allocation claim follows, one fixed allocation per minted seat, holding required.
+Sequence: $CINE launches on Hookit (supply 1,000,000,000, swap fee 4%, creator share near 3.6%), allowlist uploads from holder snapshot merged with checker seats, WL free mint on OpenSea, public mint $0.9 equivalent in ETH, allocation claim follows, one fixed allocation per minted seat, holding required.
 Platforms: Ink (chain), OpenSea (collection), Hookit (token).
 Official X: https://x.com/cinenoteink (@cinenoteink). Follow official account first, then share reservation on X mentioning @cinenoteink, @opensea, @hookitfun, @inkonchain. Like, repost, comment pinned post with wallet plus one film line.
 Checker: home page reads eth_getTransactionCount at snapshot from Ink RPC.
