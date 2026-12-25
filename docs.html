@@ -108,6 +108,33 @@ code{background:rgba(124,58,237,.25);padding:2px 7px;border-radius:6px;font-size
 section.blk{scroll-margin-top:80px}
 .panel,.plat{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.28)}
 .steps{grid-template-columns:repeat(2,1fr)}
+/* FILM CARD SYSTEM v4: ticket stubs, sprocket holes, marquee bulbs, credits */
+.plat,.panel,.step,.faq details,.card{position:relative;overflow:hidden}
+.plat::before,.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background-image:radial-gradient(circle at 8px 7px,rgba(10,6,24,.95) 3.2px,transparent 3.6px);background-size:22px 14px;background-repeat:repeat-x;opacity:.9}
+.plat::after,.panel::after{content:"";position:absolute;left:14px;right:14px;bottom:34px;border-top:2px dashed rgba(196,181,253,.45)}
+.plat{padding:34px 10px 46px;border-radius:6px 6px 18px 18px;background:linear-gradient(180deg,rgba(124,58,237,.5),rgba(19,10,43,.92) 55%);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px))}
+.plat img{background:#fff;padding:6px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.25)}
+.plat h3{font-family:Georgia,serif;font-size:15px;letter-spacing:.22em}
+.plat a{position:absolute;left:0;right:0;bottom:12px}
+.panel{border-radius:6px;padding:36px 22px 48px;background:linear-gradient(180deg,rgba(88,28,135,.42),rgba(12,7,28,.88))}
+.panel .num{font-family:Georgia,serif;font-style:italic}
+.panel h3{letter-spacing:.24em;color:#fde68a}
+.step{border-radius:4px;background:repeating-linear-gradient(180deg,rgba(76,29,149,.34) 0 26px,rgba(30,16,64,.5) 26px 27px);border-left:3px solid var(--cyan)}
+.step b{font-family:Georgia,serif;letter-spacing:.06em}
+.card{border-radius:10px;box-shadow:0 0 0 1px rgba(167,139,250,.4),0 24px 60px rgba(0,0,0,.5)}
+.card::before{content:"";position:absolute;top:0;left:18px;right:18px;height:10px;background-image:radial-gradient(circle, #fde68a 2.6px, rgba(253,230,138,.25) 4px, transparent 5px);background-size:26px 10px;background-repeat:repeat-x;filter:drop-shadow(0 0 6px rgba(253,230,138,.8))}
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:6px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.tl .t{font-family:Georgia,serif;font-style:italic;color:#fde68a}
+table{border:1px solid rgba(167,139,250,.35);border-radius:8px;overflow:hidden}
+th{background:rgba(124,58,237,.35);color:#fde68a}
+tr:nth-child(even) td{background:rgba(76,29,149,.16)}
+.faq details{border-radius:4px;border-left:3px solid var(--magenta)}
+.faq summary{font-family:Georgia,serif}
+.k2{color:#fde68a}
+h2.big{font-family:Georgia,serif;font-weight:700}
+.chip{border-radius:4px;border-style:dashed}
+
 @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
 </style></head><body><nav><a class="brand" href="/" style="color:#fff;text-decoration:none"><span class="logo"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="#fff"/><circle cx="12" cy="6.4" r="1.7" fill="#fff"/><circle cx="17" cy="15" r="1.7" fill="#fff"/><circle cx="7" cy="15" r="1.7" fill="#fff"/></svg></span>CINENOTE</a>
 <div class="links"><a href="/mint">MINT</a><a href="/collection">COLLECTION</a><a href="/tokenomics">TOKENOMICS</a><a href="/docs">DOCS</a><a href="/whitepaper">WHITEPAPER</a></div>
